@@ -30,7 +30,7 @@ const Half = ({ side, hovered, setHovered }) => {
       >
         <div className="flex justify-between text-sm md:text-base text-black/50 dark:text-white/50">
           <span>
-            {side.index} / {side.label}
+            {side.label}
           </span>
           <span className="hidden lg:inline truncate pl-4">{side.role}</span>
         </div>

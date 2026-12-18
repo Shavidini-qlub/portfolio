@@ -66,7 +66,7 @@ export const SidePage = ({ side }) => {
             {profile.name}
           </Link>
           <span className="text-black/50 dark:text-white/50">
-            {data.index} / {data.role}
+            {data.role}
           </span>
         </header>
 
