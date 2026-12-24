@@ -26,16 +26,16 @@ const Half = ({ side, hovered, setHovered }) => {
     >
       <Link
         to={side.path}
-        className="group flex flex-col justify-between w-full min-h-[50vh] md:min-h-screen px-6 pt-20 pb-28 md:pb-32 bg-white text-black dark:bg-black dark:text-white overflow-hidden"
+        className="group relative flex flex-col justify-between w-full min-h-[50vh] md:min-h-screen px-6 pt-20 pb-28 md:pb-32 bg-white text-black dark:bg-black dark:text-white overflow-hidden"
       >
-        <div className="flex justify-between text-sm md:text-base text-black/50 dark:text-white/50">
+        <div className="relative flex justify-between text-sm md:text-base text-black/50 dark:text-white/50">
           <span>
             {side.label}
           </span>
           <span className="hidden lg:inline truncate pl-4">{side.role}</span>
         </div>
 
-        <div>
+        <div className="relative">
           <BlurText
             as="h2"
             text={side.title.toUpperCase()}

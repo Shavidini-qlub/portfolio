@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { AnimatePresence, motion } from 'framer-motion';
-
 import { cn } from '@/utils/cn';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 import { Arrow, Reveal } from './index';
 
@@ -70,7 +69,7 @@ const Placeholder = ({ label, className }) => (
 
 const ytThumb = id => `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
 
-const FilmCard = ({ film, index, onOpen, featured }) => {
+const FilmCard = ({ film, onOpen, featured }) => {
   const videoRef = useRef(null);
   const playable = film.youtubeId || film.video;
   const poster = film.poster || (film.youtubeId && ytThumb(film.youtubeId));
@@ -123,13 +122,14 @@ const FilmCard = ({ film, index, onOpen, featured }) => {
 
         {/* Play badge */}
         <span className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-black/50 backdrop-blur px-3 py-1.5 text-xs text-white">
-          <svg viewBox="0 0 24 24" className="w-3 h-3 fill-current" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            className="w-3 h-3 fill-current"
+            aria-hidden="true"
+          >
             <path d="M8 5v14l11-7z" />
           </svg>
           {film.duration || film.platform || 'Film'}
-        </span>
-        <span className="absolute top-4 right-4 text-xs text-white/70">
-          {String(index + 1).padStart(2, '0')}
         </span>
       </div>
       <div className="flex justify-between items-start gap-4 pt-4">
@@ -137,7 +137,9 @@ const FilmCard = ({ film, index, onOpen, featured }) => {
           <p className="text-lg font-medium transition-transform duration-500 group-hover:translate-x-1">
             {film.title}
           </p>
-          <p className="text-sm text-black/55 dark:text-white/55">{film.meta}</p>
+          <p className="text-sm text-black/55 dark:text-white/55">
+            {film.meta}
+          </p>
         </div>
         <Arrow className="mt-1.5 transition-transform duration-500 group-hover:rotate-45" />
       </div>
@@ -154,7 +156,6 @@ export const FilmGrid = ({ items }) => {
           <FilmCard
             key={film.title + i}
             film={film}
-            index={i}
             featured={i === 0}
             onOpen={setOpen}
           />
@@ -184,46 +185,180 @@ export const FilmGrid = ({ items }) => {
 
 /* ---------- Flyer designs ---------- */
 
-export const FlyerGallery = ({ items }) => {
+/* Flyers fanned out like a hand of cards. Drag, swipe, use the arrows or click
+   a side card to bring it forward; click the front card to open it. */
+export const FlyerGallery = ({ items, interval = 4000 }) => {
   const [open, setOpen] = useState(null);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const dragged = useRef(false);
+  const reduceMotion = useReducedMotion();
+  const n = items.length;
+  const active = items[index];
+  const coverOf = flyer => flyer.cover || flyer.image;
+
+  const step = d => setIndex(i => (i + d + n) % n);
+
+  useEffect(() => {
+    if (paused || open || reduceMotion || n < 2) return;
+    const t = setTimeout(() => setIndex(i => (i + 1) % n), interval);
+    return () => clearTimeout(t);
+  }, [index, paused, open, reduceMotion, n, interval]);
+
+  const offsetOf = i => {
+    let o = i - index;
+    if (o > n / 2) o -= n;
+    if (o < -n / 2) o += n;
+    return o;
+  };
+
+  const arrowButton =
+    'flex items-center justify-center w-12 h-12 rounded-full border border-black dark:border-white transition-colors duration-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black';
+
   return (
     <>
-      <Reveal className="columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6">
-        {items.map((flyer, i) => (
-          <button
-            key={flyer.title + i}
-            onClick={() => flyer.image && setOpen(flyer)}
-            className="group mb-4 md:mb-6 block w-full break-inside-avoid text-left"
+      <Reveal className="-mx-6">
+        <div
+          className="relative overflow-x-clip select-none"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={e => e.target.matches(':focus-visible') && setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          {/* glow picked up from the front flyer */}
+          <AnimatePresence>
+            {coverOf(active) && (
+              <motion.img
+                key={coverOf(active)}
+                src={coverOf(active)}
+                alt=""
+                aria-hidden="true"
+                className="absolute left-1/2 top-0 w-[70%] h-[85%] -ml-[35%] object-cover blur-[90px] pointer-events-none"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.35 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.2 }}
+              />
+            )}
+          </AnimatePresence>
+
+          <motion.div
+            className="relative h-[calc(min(24rem,58vw)*1.32)] cursor-grab active:cursor-grabbing"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragStart={() => {
+              dragged.current = true;
+            }}
+            onDragEnd={(_, info) => {
+              if (info.offset.x < -40) step(1);
+              else if (info.offset.x > 40) step(-1);
+              // the click fired by this release must not open a flyer
+              setTimeout(() => {
+                dragged.current = false;
+              }, 0);
+            }}
           >
-            <div
-              className={cn(
-                'relative overflow-hidden rounded-md bg-neutral-900',
-                !flyer.image && 'aspect-[4/5]',
-              )}
+            {items.map((flyer, i) => {
+              const o = offsetOf(i);
+              const abs = Math.abs(o);
+              return (
+                <motion.button
+                  key={flyer.title + i}
+                  aria-label={
+                    o === 0 ? `Open ${flyer.title}` : `Show ${flyer.title}`
+                  }
+                  tabIndex={o === 0 ? 0 : -1}
+                  onClick={() => {
+                    if (dragged.current) return;
+                    if (o !== 0) setIndex(i);
+                    else if (flyer.image) setOpen(flyer);
+                  }}
+                  className="absolute left-1/2 top-[5%] w-[min(24rem,58vw)] -ml-[min(12rem,29vw)] aspect-[1856/2000] overflow-hidden rounded-lg bg-neutral-900 shadow-2xl"
+                  style={{ transformOrigin: '50% 300%' }}
+                  initial={false}
+                  animate={{
+                    rotate: o * 16,
+                    scale: o === 0 ? 1 : 0.94,
+                    opacity: abs > 2 ? 0 : 1,
+                    zIndex: 10 - abs,
+                  }}
+                  whileHover={o === 0 ? undefined : { scale: 0.97 }}
+                  transition={{ duration: 0.9, ease, zIndex: { duration: 0 } }}
+                >
+                  {coverOf(flyer) ? (
+                    <img
+                      src={coverOf(flyer)}
+                      alt={flyer.title}
+                      draggable={false}
+                      className={cn(
+                        'absolute inset-0 w-full h-full object-cover pointer-events-none transition-[filter] duration-700',
+                        o !== 0 && 'grayscale brightness-50',
+                      )}
+                    />
+                  ) : (
+                    <Placeholder label="Add flyer image" />
+                  )}
+                </motion.button>
+              );
+            })}
+          </motion.div>
+
+          <div className="relative z-20 flex items-center justify-between md:justify-center gap-4 md:gap-12 px-6">
+            <button
+              aria-label="Previous flyer"
+              onClick={() => step(-1)}
+              className={arrowButton}
             >
-              {flyer.image ? (
-                <img
-                  src={flyer.image}
-                  alt={flyer.title}
-                  loading="lazy"
-                  className="w-full h-auto transition-transform duration-[1.2s] group-hover:scale-105"
-                />
-              ) : (
-                <Placeholder label="Add flyer image" />
-              )}
+              <Arrow className="-rotate-[135deg]" />
+            </button>
+            <div className="flex-1 md:flex-none md:w-[28rem] min-h-[5.5rem] flex flex-col justify-center text-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <p className="text-xl md:text-3xl font-medium tracking-tight">
+                    {active.title}
+                  </p>
+                  <p className="pt-1 text-sm md:text-base text-black/55 dark:text-white/55">
+                    {active.meta}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
             </div>
-            <p className="pt-3 text-base font-medium">{flyer.title}</p>
-            <p className="text-sm text-black/55 dark:text-white/55">{flyer.meta}</p>
-          </button>
-        ))}
+            <button
+              aria-label="Next flyer"
+              onClick={() => step(1)}
+              className={arrowButton}
+            >
+              <Arrow className="rotate-45" />
+            </button>
+          </div>
+        </div>
       </Reveal>
       <Lightbox item={open} onClose={() => setOpen(null)}>
         {open && (
-          <img
-            src={open.image}
-            alt={open.title}
-            className="max-h-[85vh] w-auto rounded-md"
-          />
+          <div className="flex flex-col items-center gap-4">
+            <img
+              src={open.image}
+              alt={open.title}
+              className="max-h-[80vh] w-auto rounded-md"
+            />
+            {open.href && (
+              <a
+                href={open.href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-white text-sm font-Satoshi underline underline-offset-4 hover:opacity-60"
+              >
+                View in Figma ↗
+              </a>
+            )}
+          </div>
         )}
       </Lightbox>
     </>

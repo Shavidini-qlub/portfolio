@@ -263,4 +263,62 @@ export const TiltCard = ({ image, alt, className }) => {
   );
 };
 
+/* ---------- Overlapping project shots that drift at different speeds ---------- */
+
+const COLLAGE_SPOTS = [
+  { className: 'left-[30%] top-0 w-[70%] z-10', drift: 30 },
+  { className: 'left-0 top-[35%] w-[56%] z-20', drift: 80 },
+  { className: 'left-[42%] top-[62%] w-[52%] z-30', drift: 140 },
+];
+
+const CollageCard = ({ item, spot, progress }) => {
+  const reduceMotion = useReducedMotion();
+  const y = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : [spot.drift, -spot.drift]);
+
+  return (
+    <motion.a
+      href={item.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ y }}
+      className={cn('group absolute block hover:z-40 focus-visible:z-40', spot.className)}
+    >
+      <div className="relative aspect-video overflow-hidden rounded-md shadow-2xl ring-1 ring-black/10 dark:ring-white/15">
+        <img
+          src={item.image}
+          alt={item.title}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <span className="absolute left-3 bottom-3 rounded-full bg-black/70 px-3 py-1 text-xs md:text-sm text-white opacity-0 translate-y-2 transition duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0">
+          {item.title}
+        </span>
+      </div>
+    </motion.a>
+  );
+};
+
+/* Shows the first three items; needs items with an image. */
+export const Collage = ({ items }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
+
+  return (
+    <div ref={ref} className="relative aspect-[5/4]">
+      {items.slice(0, COLLAGE_SPOTS.length).map((item, i) => (
+        <CollageCard
+          key={item.title}
+          item={item}
+          spot={COLLAGE_SPOTS[i]}
+          progress={progress}
+        />
+      ))}
+    </div>
+  );
+};
+
 export { easeOut };

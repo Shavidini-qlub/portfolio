@@ -44,7 +44,10 @@ export const sides = {
     index: '01',
     label: 'Code',
     title: 'Developer',
+    photo: './images/developer-hero.jpg',
+    photoPosition: '50% top', // crop focus: keeps the face in frame
     role: 'Software Engineer at qlub',
+    educationPhoto: './images/graduation-cutout.webp',
     since: ['Coding', 'since', '2020'],
     overviewText: 'Short on time? Swipe through a few highlights — drag, click or just watch.',
     theme: 'light',
@@ -67,22 +70,36 @@ export const sides = {
         meta: 'MERN — plan, organise & manage events',
       },
       {
+        title: 'iRoyal Aesthetic',
+        meta: 'Next.js · Redux · Tailwind CSS — UI design & build',
+        description:
+          'Designed the user interface for the entire website and built it end to end.',
+        image: './images/iroyal-aesthetic.jpg',
+      },
+      {
+        title: 'iTelaSoft Website',
+        meta: 'React · Redux · CSS — component-based front end',
+        description:
+          'Implemented a component-based development approach for the company website front end.',
+        href: 'https://www.itelasoft.com.au',
+        image: './images/itelasoft-website.jpg',
+      },
+      {
         title: 'Collaborative Shopping Platform',
         meta: 'MERN · Microservices · Azure Kubernetes',
         href: 'https://gitlab.com/sliit-ds-project-y03s02',
-        image: './images/herbland.png',
+        image: './images/herbland.jpg',
       },
       {
         title: 'FoodLabs Delivery',
         meta: 'React · Web app',
         href: 'https://github.com/ShavidiniEkanayake/foodlabs',
-        image: './images/food-delivery.png',
+        image: './images/food-delivery.jpg',
       },
       {
         title: 'Todo List Manager',
         meta: 'Next.js · Frontend',
         href: 'https://github.com/ShavidiniEkanayake/todo-list-manager',
-        image: './images/todo-list.png',
       },
     ],
     stack: [
@@ -138,15 +155,17 @@ export const sides = {
     index: '02',
     label: 'Creative',
     title: 'Creator',
-    role: 'Design · Drone · Content',
+    photo: './images/creator-hero.jpg',
+    photoPosition: '62% top', // crop focus: keeps the face in frame
+    role: 'Design · Flyers · Content',
     since: ['Creating', 'since', '2021'],
-    overviewText: 'A quick look at my films, flyers and designs — drag, click or just watch.',
+    overviewText: 'A quick look at the apps and websites I design — tap a screen to open the project.',
     theme: 'dark',
-    tagline: 'Flyers, drone films and travel stories — design beyond the screen.',
+    tagline: 'Flyers, social media and UI — design beyond the screen.',
     intro:
-      "This is my creative side. I design flyers and social media visuals, fly a drone to capture aerial footage of the places I travel, and edit it into short films I share online. From a poster to a travel reel to an app screen, I love turning an idea into something people stop and look at.",
+      "This is my creative side. I design flyers, event campaigns and social media visuals, and shape app and web interfaces in Figma. From a poster to a social post to an app screen, I love turning an idea into something people stop and look at.",
     whatIDo:
-      'Flyer and poster design, social media content, drone cinematography and travel video editing — plus UI design and prototyping in Figma. Everything I make starts with a story and ends with a frame worth sharing.',
+      'Flyer and poster design, event branding and social media content — plus UI design and prototyping in Figma. Everything I make starts with a story and ends with a design worth sharing.',
 
     // ── Drone & travel films ─────────────────────────────────────────────
     // For each film, fill ONE of:
@@ -154,25 +173,55 @@ export const sides = {
     //   video:     a file you put in public/videos/, e.g. './videos/ella.mp4' → previews on hover
     //   href:      any link (Instagram reel, TikTok…) → opens in a new tab
     // poster: optional cover image, e.g. './images/films/ella.jpg'
-    films: [
-      { title: 'Drone film 01', meta: 'Location · Year', duration: '', youtubeId: '', video: '', href: '', poster: '' },
-      { title: 'Drone film 02', meta: 'Location · Year', duration: '', youtubeId: '', video: '', href: '', poster: '' },
-      { title: 'Drone film 03', meta: 'Location · Year', duration: '', youtubeId: '', video: '', href: '', poster: '' },
-    ],
+    // While this list is empty, the whole section stays hidden.
+    films: [],
 
     // ── Flyer designs ────────────────────────────────────────────────────
     // Put images in public/flyers/ and set image: './flyers/your-file.jpg'
+    // image opens full screen; optional cover is what the carousel card shows
+    // Optional href adds a "View in Figma" link to the full-screen view
     flyers: [
-      { title: 'Flyer 01', meta: 'Event · Client', image: '' },
-      { title: 'Flyer 02', meta: 'Event · Client', image: '' },
-      { title: 'Flyer 03', meta: 'Event · Client', image: '' },
-      { title: 'Flyer 04', meta: 'Event · Client', image: '' },
+      {
+        title: 'Postman API Day & Workshop',
+        meta: 'Event flyers · SLIIT FOSS · 2023',
+        cover: './flyers/covers/postman.jpg',
+        image: './flyers/postman.jpg',
+        href: 'https://www.figma.com/file/zpALCbsp5Vvl3FsxH82jDJ/Postman?type=design&node-id=0%3A1&mode=design&t=7p7eeUxC65ZmWKHf-1',
+      },
+      {
+        title: 'DNJ Transport',
+        meta: 'Facebook posts · House moving',
+        cover: './flyers/covers/dnj-transport.jpg',
+        image: './flyers/dnj-transport.jpg',
+        href: 'https://www.figma.com/design/MlmLg0mrjLWFLsQcd0ew13/Resume?node-id=0-1&t=gRAa9dgNljcIQBTl-1',
+      },
+      {
+        title: 'CBB Property Services',
+        meta: 'Flyer series · Cleaning services',
+        cover: './flyers/covers/cbb-property-services.jpg',
+        image: './flyers/cbb-property-services.jpg',
+        href: 'https://www.figma.com/design/MlmLg0mrjLWFLsQcd0ew13/Resume?node-id=2009-3719&t=gRAa9dgNljcIQBTl-1',
+      },
+      {
+        title: 'Seedevi Family Restaurant',
+        meta: 'Flyer series · Job vacancies',
+        cover: './flyers/covers/seedevi-restaurant.jpg',
+        image: './flyers/seedevi-restaurant.jpg',
+        href: 'https://www.figma.com/design/MlmLg0mrjLWFLsQcd0ew13/Resume?node-id=2012-4626&t=IhBJ4SZTlCROZO8h-0',
+      },
+      {
+        title: 'Bashaway',
+        meta: 'Event flyers · SLIIT FOSS · 2024',
+        cover: './flyers/covers/bashaway.jpg',
+        image: './flyers/bashaway.jpg',
+        href: 'https://www.figma.com/design/90khkDVsXIF9GL1nQzSlEB/Bashaway?node-id=2796-5291&p=f&t=wFVyySF5l9Puwqcy-0',
+      },
     ],
 
     // ── Social profiles ──────────────────────────────────────────────────
     // Fill handle + href; delete any you don't use.
     socials: [
-      { label: 'Instagram', meta: 'Travel & drone reels', handle: '@your.handle', href: '' },
+      { label: 'Instagram', meta: 'Travel & design', handle: '@your.handle', href: '' },
       { label: 'TikTok', meta: 'Short travel clips', handle: '@your.handle', href: '' },
       { label: 'Facebook', meta: 'Page', handle: 'Your page', href: '' },
     ],
@@ -182,18 +231,20 @@ export const sides = {
       {
         title: 'Path Migration App',
         meta: 'iTelaSoft · Web & mobile UI/UX',
+        href: 'https://www.pathmigration.com/',
+        image: './images/path-migration.jpg',
       },
       {
         title: 'Loan Application',
         meta: 'UI Design · Prototype',
         href: 'https://www.figma.com/file/6bHiZtNd7J886HEKj33E88/Loan-Application?type=design&node-id=0%3A1&mode=design&t=c6oCN8KKaI6YiCSA-1',
-        image: './images/loan-application.png',
+        image: './images/loan-application.jpg',
       },
       {
         title: 'FoodLabs Delivery App',
         meta: 'UI Design · Mobile',
         href: 'https://www.figma.com/file/zfHWGNoGgl7ILOgZRowX0l/FoodLabs?type=design&node-id=0%3A1&mode=design&t=Z1MrIPw48JDy9Nxj-1',
-        image: './images/food-delivery.png',
+        image: './images/food-delivery.jpg',
       },
       {
         title: 'Consultant Management System',
@@ -203,15 +254,9 @@ export const sides = {
         title: 'Invention Publication App',
         meta: 'Mobile UI · Figma',
       },
-      {
-        title: 'Postman Designs',
-        meta: 'Visual Design · Figma',
-        href: 'https://www.figma.com/file/zpALCbsp5Vvl3FsxH82jDJ/Postman?type=design&node-id=0%3A1&mode=design&t=7p7eeUxC65ZmWKHf-1',
-      },
     ],
     stack: [
       { title: 'Graphic design', meta: 'Illustrator, Photoshop, Canva' },
-      { title: 'Drone & video', meta: 'Aerial footage, Travel films, Editing, Colour grading' },
       { title: 'Social media', meta: 'Reels, Posts, Stories, Content planning' },
       { title: 'UI design', meta: 'Figma, Adobe XD, Webflow' },
     ],

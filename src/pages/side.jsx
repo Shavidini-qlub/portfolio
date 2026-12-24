@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import {
+  Collage,
   Coverflow,
   MaskText,
   SpreadTitle,
@@ -31,23 +32,19 @@ const Section = ({ id, title, children }) => (
 
 export const SidePage = ({ side }) => {
   const data = sides[side];
+  const overviewLabel = side === 'dev' ? 'All projects' : 'See UI design';
   const other = side === 'dev' ? sides.creator : sides.dev;
   const isDark = data.theme === 'dark';
 
   const heroDelay = 0.2;
 
-  const overview = side === 'dev'
-    ? data.projects.filter(p => p.image)
-    : [
-        ...data.films.map(f => ({ title: f.title, meta: f.meta, image: f.poster, href: f.href })),
-        ...data.flyers.map(f => ({ title: f.title, meta: f.meta, image: f.image })),
-        ...data.projects.filter(p => p.image),
-      ];
+  const overview = data.projects.filter(p => p.image);
 
   const Photo = (
     <img
-      src={profile.photo}
+      src={data.photo || profile.photo}
       alt={profile.name}
+      style={data.photoPosition ? { objectPosition: data.photoPosition } : undefined}
       className="absolute inset-0 w-full h-full object-cover object-top grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
     />
   );
@@ -119,21 +116,20 @@ export const SidePage = ({ side }) => {
               </Reveal>
               <Reveal className="mt-8">
                 <PillButton
-                  href={side === 'dev' ? '#work' : '#films'}
+                  href="#work"
                   onClick={e => {
                     e.preventDefault();
-                    const target = side === 'dev' ? '#work' : '#films';
                     const lenis = window.__lenis;
-                    if (lenis) lenis.scrollTo(target, { offset: -20, duration: 1.4 });
-                    else document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+                    if (lenis) lenis.scrollTo('#work', { offset: -20, duration: 1.4 });
+                    else document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
-                  {side === 'dev' ? 'All projects' : 'Watch the films'}
+                  {overviewLabel}
                 </PillButton>
               </Reveal>
             </div>
             <Reveal className="pb-8">
-              <Coverflow items={overview} />
+              {side === 'dev' ? <Coverflow items={overview} /> : <Collage items={overview} />}
             </Reveal>
           </section>
         )}
@@ -174,17 +170,40 @@ export const SidePage = ({ side }) => {
           </Section>
         )}
 
-        {data.education.length > 0 && (
-          <Section id="education" title="Education">
-            <RowList items={data.education} />
-          </Section>
-        )}
+        {/* Education and certifications share the left column; the photo stays
+            alongside while they scroll. On phones it sits between the two. */}
+        <div
+          className={cn(
+            data.educationPhoto && 'lg:grid lg:grid-cols-[1.6fr_1fr] lg:grid-rows-[auto_1fr]',
+          )}
+        >
+          {data.education.length > 0 && (
+            <Section id="education" title="Education">
+              <RowList items={data.education} />
+            </Section>
+          )}
 
-        {data.certifications.length > 0 && (
-          <Section id="certifications" title="Certifications">
-            <RowList items={data.certifications} />
-          </Section>
-        )}
+          {data.educationPhoto && (
+            <div className="px-6 pt-10 lg:pt-40 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+              <Reveal className="group w-full max-w-[17rem] md:max-w-[22rem] mx-auto lg:sticky lg:top-16">
+                <img
+                  src={data.educationPhoto}
+                  alt="Graduating from SLIIT"
+                  loading="lazy"
+                  width="926"
+                  height="1699"
+                  className="w-full h-auto grayscale transition-[filter,transform] duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03] [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+                />
+              </Reveal>
+            </div>
+          )}
+
+          {data.certifications.length > 0 && (
+            <Section id="certifications" title="Certifications">
+              <RowList items={data.certifications} />
+            </Section>
+          )}
+        </div>
 
         {/* Giant spreading title */}
         <div className="pt-32 md:pt-48">
@@ -200,7 +219,7 @@ export const SidePage = ({ side }) => {
             className="text-[2.2rem] md:text-[3.85rem] leading-[1.1] tracking-[-0.02em] font-medium"
           />
           <Link to={other.path} className="mt-16 md:mt-24 block">
-            <TiltCard image={profile.photo} alt={`${other.title} side`} />
+            <TiltCard image={other.photo || profile.photo} alt={`${other.title} side`} />
           </Link>
           <Link
             to={other.path}

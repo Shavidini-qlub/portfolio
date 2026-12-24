@@ -189,7 +189,7 @@ export const ProjectList = ({ items }) => {
             key={`${item.title}-${i}`}
             title={item.title}
             meta={item.meta}
-            date={String(i + 1).padStart(2, '0')}
+            description={item.description}
             href={item.href}
             fill
             onEnter={() => setActive(item)}
