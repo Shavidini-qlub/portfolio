@@ -304,7 +304,7 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
             })}
           </motion.div>
 
-          <div className="relative z-20 flex items-center justify-between md:justify-center gap-2 md:gap-4 px-6">
+          <div className="relative z-20 flex items-center justify-between md:justify-center gap-2 md:gap-0 px-6">
             <button
               aria-label="Previous flyer"
               onClick={() => step(-1)}
@@ -314,7 +314,7 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
                 <path d="M15 5l-7 7 7 7" />
               </svg>
             </button>
-            <div className="flex-1 md:flex-none md:w-[24rem] min-h-[5.5rem] flex flex-col justify-center text-center">
+            <div className="flex-1 md:flex-none md:w-[26rem] min-h-[5.5rem] flex flex-col justify-center text-center">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={index}
