@@ -213,7 +213,7 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
   };
 
   const arrowButton =
-    'flex items-center justify-center w-12 h-12 rounded-full border border-black dark:border-white transition-colors duration-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black';
+    'flex shrink-0 items-center justify-center w-11 h-11 transition-opacity duration-300 hover:opacity-50';
 
   return (
     <>
@@ -304,15 +304,17 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
             })}
           </motion.div>
 
-          <div className="relative z-20 flex items-center justify-between md:justify-center gap-4 md:gap-12 px-6">
+          <div className="relative z-20 flex items-center justify-between md:justify-center gap-2 md:gap-4 px-6">
             <button
               aria-label="Previous flyer"
               onClick={() => step(-1)}
               className={arrowButton}
             >
-              <Arrow className="-rotate-[135deg]" />
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
             </button>
-            <div className="flex-1 md:flex-none md:w-[28rem] min-h-[5.5rem] flex flex-col justify-center text-center">
+            <div className="flex-1 md:flex-none md:w-[24rem] min-h-[5.5rem] flex flex-col justify-center text-center">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={index}
@@ -335,7 +337,9 @@ export const FlyerGallery = ({ items, interval = 4000 }) => {
               onClick={() => step(1)}
               className={arrowButton}
             >
-              <Arrow className="rotate-45" />
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </button>
           </div>
         </div>
