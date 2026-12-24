@@ -50,7 +50,7 @@ export const SidePage = ({ side }) => {
   );
 
   useEffect(() => {
-    document.title = `${data.title} — ${profile.name}`;
+    document.title = `${data.title} - ${profile.name}`;
     document.body.style.backgroundColor = isDark ? '#000' : '#fff';
   }, [data, isDark]);
 
@@ -210,7 +210,7 @@ export const SidePage = ({ side }) => {
           <SpreadTitle words={data.since} />
         </div>
 
-        {/* Switch side — tilting photo card */}
+        {/* Switch side - tilting photo card */}
         <section className="px-6 pt-24 md:pt-32 flex flex-col items-center text-center">
           <MaskText
             as="h2"

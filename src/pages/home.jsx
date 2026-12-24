@@ -59,7 +59,7 @@ function Home() {
   const [hovered, setHovered] = useState(null);
 
   useEffect(() => {
-    document.title = `${profile.name} — Developer & Creator`;
+    document.title = `${profile.name} - Developer & Creator`;
     document.body.style.backgroundColor = '#fff';
   }, []);
 

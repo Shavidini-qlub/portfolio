@@ -102,7 +102,7 @@ export const PillButton = ({ href, children, variant = 'outline', ...rest }) => 
   </a>
 );
 
-/* A bordered row: title | meta | date/arrow — the backbone of the layout.
+/* A bordered row: title | meta | date/arrow - the backbone of the layout.
    With `fill`, the row floods black (white on dark pages) on hover. */
 export const Row = ({
   title,
