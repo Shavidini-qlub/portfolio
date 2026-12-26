@@ -8,7 +8,10 @@ export const profile = {
   phone: '+94703009912',
   photo: './images/profile.png',
   socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shavidini-ekanayake/' },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/shavidini-ekanayake/',
+    },
     { label: 'GitHub', href: 'https://github.com/ShavidiniEkanayake' },
     { label: 'Email', href: 'mailto:shavidilunika10s@gmail.com' },
   ],
@@ -28,13 +31,41 @@ const education = [
 ];
 
 const certifications = [
-  { title: 'Oracle Cloud Data Management 2022 Foundations Associate', meta: 'Oracle', date: 'Dec 2022' },
-  { title: 'Postman API Fundamentals Student Expert', meta: 'Postman', date: 'Dec 2022' },
-  { title: 'Research Paper Publication', meta: 'Intl. Research Journal of Engineering & Management (IRJEM)', date: 'Nov 2022' },
-  { title: 'Microsoft Certified: Azure Fundamentals', meta: 'Microsoft', date: 'Jul 2022' },
-  { title: 'Remote Work and Virtual Collaboration', meta: 'CertiProf', date: 'Dec 2021' },
-  { title: 'Oracle Cloud Foundations Associate', meta: 'Oracle', date: 'Nov 2021' },
-  { title: 'Scrum Foundation Professional Certificate', meta: 'CertiProf', date: 'Jul 2021' },
+  {
+    title: 'Oracle Cloud Data Management 2022 Foundations Associate',
+    meta: 'Oracle',
+    date: 'Dec 2022',
+  },
+  {
+    title: 'Postman API Fundamentals Student Expert',
+    meta: 'Postman',
+    date: 'Dec 2022',
+  },
+  {
+    title: 'Research Paper Publication',
+    meta: 'Intl. Research Journal of Engineering & Management (IRJEM)',
+    date: 'Nov 2022',
+  },
+  {
+    title: 'Microsoft Certified: Azure Fundamentals',
+    meta: 'Microsoft',
+    date: 'Jul 2022',
+  },
+  {
+    title: 'Remote Work and Virtual Collaboration',
+    meta: 'CertiProf',
+    date: 'Dec 2021',
+  },
+  {
+    title: 'Oracle Cloud Foundations Associate',
+    meta: 'Oracle',
+    date: 'Nov 2021',
+  },
+  {
+    title: 'Scrum Foundation Professional Certificate',
+    meta: 'CertiProf',
+    date: 'Jul 2021',
+  },
 ];
 
 export const sides = {
@@ -49,9 +80,11 @@ export const sides = {
     role: 'Software Engineer at qlub',
     educationPhoto: './images/graduation-cutout.webp',
     since: ['Coding', 'since', '2020'],
-    overviewText: 'Short on time? Swipe through a few highlights - drag, click or just watch.',
+    overviewText:
+      'Short on time? Swipe through a few highlights - drag, click or just watch.',
     theme: 'light',
-    tagline: 'Building products from the interface to the code that powers them.',
+    tagline:
+      'Building products from the interface to the code that powers them.',
     intro:
       "I'm a creative software engineer at qlub with a BSc in IT (Software Engineering) from SLIIT. I lead the architecture of our Loyalty module in React and Next.js, build the company websites, and work on the Go backend behind them - taking products all the way from concept to deployment.",
     whatIDo:
@@ -103,10 +136,22 @@ export const sides = {
       },
     ],
     stack: [
-      { title: 'Frontend', meta: 'React, Next.js, Redux, JavaScript, Tailwind, Sass, HTML, CSS' },
-      { title: 'Backend', meta: 'Go, Node.js, Express, REST APIs, Microservices' },
-      { title: 'Data & Cloud', meta: 'MongoDB, MySQL, Azure, Kubernetes, Oracle Cloud' },
-      { title: 'AI & Tooling', meta: 'Claude, Cursor, GitHub Copilot, ChatGPT, Git, Postman' },
+      {
+        title: 'Frontend',
+        meta: 'React, Next.js, Redux, JavaScript, Tailwind, Sass, HTML, CSS',
+      },
+      {
+        title: 'Backend',
+        meta: 'Go, Node.js, Express, REST APIs, Microservices',
+      },
+      {
+        title: 'Data & Cloud',
+        meta: 'MongoDB, MySQL, Azure, Kubernetes, Oracle Cloud',
+      },
+      {
+        title: 'AI & Tooling',
+        meta: 'Claude, Cursor, GitHub Copilot, ChatGPT, Git, Postman',
+      },
     ],
     experience: [
       {
@@ -159,11 +204,12 @@ export const sides = {
     photoPosition: '62% top', // crop focus: keeps the face in frame
     role: 'Design · Flyers · Content',
     since: ['Creating', 'since', '2021'],
-    overviewText: 'A quick look at the apps and websites I design - tap a screen to open the project.',
+    overviewText:
+      'A quick look at the apps and websites I design - tap a screen to open the project.',
     theme: 'dark',
     tagline: 'Flyers, social media and UI - design beyond the screen.',
     intro:
-      "This is my creative side. I design flyers, event campaigns and social media visuals, and shape app and web interfaces in Figma. From a poster to a social post to an app screen, I love turning an idea into something people stop and look at.",
+      'This is my creative side. I design flyers, event campaigns and social media visuals, and shape app and web interfaces in Figma. From a poster to a social post to an app screen, I love turning an idea into something people stop and look at.',
     whatIDo:
       'Flyer and poster design, event branding and social media content - plus UI design and prototyping in Figma. Everything I make starts with a story and ends with a design worth sharing.',
 
@@ -221,9 +267,24 @@ export const sides = {
     // ── Social profiles ──────────────────────────────────────────────────
     // Fill handle + href; delete any you don't use.
     socials: [
-      { label: 'Instagram', meta: 'Travel & design', handle: '@your.handle', href: '' },
-      { label: 'TikTok', meta: 'Short travel clips', handle: '@your.handle', href: '' },
-      { label: 'Facebook', meta: 'Page', handle: 'Your page', href: '' },
+      {
+        label: 'Instagram',
+        meta: 'Travel & design',
+        handle: '@shavidini_ekanayake',
+        href: 'https://www.instagram.com/shavidini_ekanayake/',
+      },
+      {
+        label: 'TikTok',
+        meta: 'Short travel clips',
+        handle: '@shavidini',
+        href: 'https://www.tiktok.com/@shavidini',
+      },
+      {
+        label: 'Facebook',
+        meta: 'Profile',
+        handle: 'shavi.dilunika',
+        href: 'https://www.facebook.com/shavi.dilunika/',
+      },
     ],
 
     // UI / visual design work (shown as "UI design")
@@ -257,7 +318,10 @@ export const sides = {
     ],
     stack: [
       { title: 'Graphic design', meta: 'Illustrator, Photoshop, Canva' },
-      { title: 'Social media', meta: 'Reels, Posts, Stories, Content planning' },
+      {
+        title: 'Social media',
+        meta: 'Reels, Posts, Stories, Content planning',
+      },
       { title: 'UI design', meta: 'Figma, Adobe XD, Webflow' },
     ],
     experience: [
@@ -274,7 +338,8 @@ export const sides = {
       {
         title: 'DNJ Transport Pty Ltd',
         meta: 'Designer',
-        description: 'Lead all visual identity and brand design initiatives across the company.',
+        description:
+          'Lead all visual identity and brand design initiatives across the company.',
       },
       {
         title: 'Thathume Fashion',
@@ -297,10 +362,26 @@ export const sides = {
     ],
     // Design & community roles (LinkedIn → Volunteering)
     community: [
-      { title: 'SLIIT Women in FOSS Community', meta: 'Design Lead', date: 'Feb 2023 - Present' },
-      { title: 'SLIIT FOSS Community', meta: 'Design Lead', date: 'Feb 2023 - Feb 2024' },
-      { title: 'IEEE WIE Student Branch Affinity Group, SLIIT', meta: 'Webmaster', date: 'Aug 2022 - Jan 2024' },
-      { title: 'SLIIT FOSS Community', meta: 'Editor', date: 'Jan 2021 - Dec 2022' },
+      {
+        title: 'SLIIT Women in FOSS Community',
+        meta: 'Design Lead',
+        date: 'Feb 2023 - Present',
+      },
+      {
+        title: 'SLIIT FOSS Community',
+        meta: 'Design Lead',
+        date: 'Feb 2023 - Feb 2024',
+      },
+      {
+        title: 'IEEE WIE Student Branch Affinity Group, SLIIT',
+        meta: 'Webmaster',
+        date: 'Aug 2022 - Jan 2024',
+      },
+      {
+        title: 'SLIIT FOSS Community',
+        meta: 'Editor',
+        date: 'Jan 2021 - Dec 2022',
+      },
     ],
     education: [],
     certifications: [],
