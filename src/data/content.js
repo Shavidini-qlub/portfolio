@@ -269,6 +269,32 @@ export const sides = {
           'Designed intuitive web and mobile interfaces, including Path Migration - an Australia-based platform that guides people through applying for migration step by step.',
       },
     ],
+    // Optional date: '2023 - Present' shows on the right
+    partTime: [
+      {
+        title: 'DNJ Transport Pty Ltd',
+        meta: 'Designer',
+        description: 'Lead all visual identity and brand design initiatives across the company.',
+      },
+      {
+        title: 'Thathume Fashion',
+        meta: 'Digital Content Designer',
+        description:
+          'Design comprehensive marketing collateral that aligns with brand guidelines and strengthens the company’s digital presence.',
+      },
+      {
+        title: 'Ramboda Tea - Ceylon',
+        meta: 'Graphic Designer',
+        description:
+          'Lead the creative execution of all graphic design projects, including product packaging, marketing collateral and digital media.',
+      },
+      {
+        title: 'Seedevi Group Of Company',
+        meta: 'Designer',
+        description:
+          'Create custom job post templates and vacancy announcements that enhanced employer branding.',
+      },
+    ],
     // Design & community roles (LinkedIn → Volunteering)
     community: [
       { title: 'SLIIT Women in FOSS Community', meta: 'Design Lead', date: 'Feb 2023 - Present' },
