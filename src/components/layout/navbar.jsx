@@ -26,18 +26,18 @@ export const NavBar = () => {
       label: 'Projects',
     },
     {
-      path: '#certifications',
-      label: 'Certificates',
-    },
-    {
       path: '#skills',
       label: 'Skills',
+    },
+    {
+      path: '#certifications',
+      label: 'Certificates',
     }
   ];
 
   return (
     <>
-      <header className="bg-white/90 backdrop-blur dark:bg-darkmode border-b border-black/5 sticky top-0 z-50">
+      <header className="bg-white/90 backdrop-blur dark:bg-darkmode border-b border-black/5 sticky top-0 z-[100]">
         <div ref={navBarRef} className="container">
           <div className="flex justify-between items-center min-h-20">
             <div className="flex items-center gap-10">
@@ -74,7 +74,10 @@ export const NavBar = () => {
                 </svg>
               </button>
             </div>
-            <a className="bg-orange rounded-full text-white font-Satoshi font-bold px-3 py-1 hidden lg:block" href="#contact-me">
+            <a
+              className="bg-orange rounded-full text-white font-Satoshi font-bold px-3 py-1 hidden lg:block"
+              href="#contact-me"
+            >
               Say Hello!
             </a>
           </div>

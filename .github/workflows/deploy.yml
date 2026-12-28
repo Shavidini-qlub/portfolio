@@ -1,0 +1,42 @@
+name: CI deploy
+
+on:
+  push:
+    branches:
+      - main
+jobs:
+  deploy:
+    name: Deploy live website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository 🛎️
+        uses: actions/checkout@v3
+
+      - name: Install Node.js 18 and setup dependency caching 📦
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18.x
+          cache: 'npm'
+
+      - name: Install dependencies 📦
+        run: npm install
+
+      - name: Fix base URL 🔧
+        run: |
+          sed -i "s/base: \"\"/base: '\/shavidiniekanayake'/" vite.config.js
+
+      - name: Build changes 🏗️
+        run: npm run build
+
+      - name: Fix 404 on page reload 🚧
+        run: cp dist/index.html dist/404.html
+
+      - name: Create .nojekyll file 📄
+        run: touch ./dist/.nojekyll
+
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: ./dist/
+          branch: gh-pages
+          clean-exclude: preview

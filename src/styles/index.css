@@ -17,8 +17,16 @@
   }
 }
 
-.icon {
-  fill: cyan;
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff2e00;
 }
 
 html,
@@ -29,5 +37,41 @@ body {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
+svg,
+svg *:focus {
+  outline: none !important;
+}
+
+@media screen and (min-width: 1024px) and (max-width: 1366px) {
+  .custom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .cardwidth {
+    width: 460px !important;
+  }
+
+  .experience-topic {
+    display: block !important;
+    align-items: flex-start !important;
+  }
+
+  .margin {
+    margin-bottom: 70px !important;
+  }
+
+  .tracingBeam {
+    margin-left: 60px !important;
+  }
+
+  .textdev {
+    font-size: 100px !important;
+  }
+
+  .textsilanka {
+    font-size: 93px !important;
+  }
+}

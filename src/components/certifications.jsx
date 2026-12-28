@@ -4,7 +4,6 @@ import { cn } from '@/utils/cn';
 
 export const Certifications = ({
   direction = 'left',
-  speed = 'fast',
   pauseOnHover = true,
   className,
 }) => {
@@ -12,33 +11,32 @@ export const Certifications = ({
     {
       name: 'Microsoft Certified: Azure Fundamentals (AZ-900)',
       date: 'July 15, 2022',
-      image: './images/microsoft.png',
-      style: 'sc',
+      image: './assets/images/microsoft.png',
     },
     {
       name: 'Postman API Fundamentals Student Expert',
       date: 'December 24, 2022',
-      image: './images/postman-student-expert.png',
+      image: './assets/images/postman-student-expert.png',
     },
     {
       name: 'Scrum Foundation Professional (SFPC)',
       date: 'July 24, 2021',
-      image: './images/scrum.png',
+      image: './assets/images/scrum.png',
     },
     {
       name: 'Oracle Foundations Associate',
       date: 'November 22, 2021',
-      image: './images/oracle-cloud.png',
+      image: './assets/images/oracle-cloud.png',
     },
     {
       name: 'Remote Work and Virtual Collaboration Professional',
       date: 'December 07, 2021',
-      image: './images/rwvcpc.avif',
+      image: './assets/images/rwvcpc.png',
     },
     {
       name: 'Oracle Cloud Data Management Foundations Associate',
       date: 'December 05, 2022',
-      image: './images/oracle-cloud-data.png',
+      image: './assets/images/oracle-cloud-data.png',
     },
   ];
 
@@ -88,20 +86,13 @@ export const Certifications = ({
   const getSpeed = () => {
     if (containerRef.current) {
       containerRef.current.style.setProperty('--animation-duration', '45s');
-      // if (speed === "fast") {
-      //   containerRef.current.style.setProperty("--animation-duration", "40s");
-      // } else if (speed === "normal") {
-      //   containerRef.current.style.setProperty("--animation-duration", "40s");
-      // } else {
-      //   containerRef.current.style.setProperty("--animation-duration", "80s");
-      // }
     }
   };
 
   return (
     <div className="relative my-20">
       <span className="absolute -top-[8rem]" id="certifications" />
-      <div className="container mt-20 mb-10">
+      <div className="container mb-10">
         <h1 className="font-Satoshi font-black text-5xl md:text-6xl">
           Certifications
         </h1>

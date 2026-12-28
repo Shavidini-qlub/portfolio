@@ -71,10 +71,7 @@ export const CardContainer = ({ children, className, containerClassName }) => {
   return (
     <MouseEnterContext.Provider value={[isMouseEntered, setIsMouseEntered]}>
       <div
-        className={cn(
-          'pb-8 flex items-center justify-center',
-          containerClassName,
-        )}
+        className={cn('flex items-center justify-center', containerClassName)}
         style={{
           perspective: '1000px',
         }}
@@ -103,7 +100,7 @@ export const CardBody = ({ children, className }) => {
   return (
     <div
       className={cn(
-        'h-96 w-full lg:w-[19rem] [transform-style:preserve-3d]  [&>*]:[transform-style:preserve-3d]',
+        'h-96 w-80 cardwidth [transform-style:preserve-3d]  [&>*]:[transform-style:preserve-3d]',
         className,
       )}
     >

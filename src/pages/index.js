@@ -1,2 +1,2 @@
 export { default as Home } from './home';
-export { SidePage } from './side';
+export { ProjectsList } from './projects';
