@@ -1,9 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
-import { Home, ProjectsList } from '@/pages';
+import { SmoothScroll } from '@/components/motion';
+import { Splash } from '@/components/motion/splash';
+import { Home, SidePage } from '@/pages';
 import '@/styles/index.css';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import {
+  Navigate,
+  Route,
+  HashRouter as Router,
+  Routes,
+} from 'react-router-dom';
 
+// HashRouter keeps sub-pages working on GitHub Pages (no server-side rewrites).
 function App() {
   useEffect(() => {
     const timeout = setTimeout(() => {

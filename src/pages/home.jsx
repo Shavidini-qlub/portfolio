@@ -15,14 +15,11 @@ import { NavBar } from '@/components/layout/navbar';
 import { motion } from 'framer-motion';
 
 function Home() {
-  const [showSplash, setShowSplash] = useState(true);
+  const [hovered, setHovered] = useState(null);
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      setShowSplash(false);
-    }, 3500);
-
-    return () => clearTimeout(timeout);
+    document.title = `${profile.name} - Developer & Creator`;
+    document.body.style.backgroundColor = '#fff';
   }, []);
 
   return (
