@@ -14,26 +14,29 @@ import {
 
 // HashRouter keeps sub-pages working on GitHub Pages (no server-side rewrites).
 function App() {
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setShowSplash(false);
-    }, 3500);
-
-    return () => clearTimeout(timeout);
-  }, []);
-
-  let basename = '/';
-  if (window.location.hostname.includes('github.io')) {
-    basename = '/shavidiniekanayake/';
-  }
+  // Pages mount as the splash slides away, so their own intros are visible.
+  const [ready, setReady] = useState(false);
 
   return (
-    <Router basename={basename}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<ProjectsList />} />
-      </Routes>
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <SmoothScroll />
+        <Splash onFinish={() => setReady(true)} />
+        {ready && (
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/dev" element={<SidePage side="dev" />} />
+            <Route path="/creator" element={<SidePage side="creator" />} />
+            <Route
+              path="/design"
+              element={<Navigate to="/creator" replace />}
+            />
+            <Route path="/projects" element={<Navigate to="/dev" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        )}
+      </Router>
+    </MotionConfig>
   );
 }
 

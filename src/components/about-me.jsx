@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { motion } from 'framer-motion';
-
+import { Meteors } from './core/meteors';
 import { BackgroundBeams } from './core/background-beams';
 
 export const AboutMe = () => {
@@ -29,19 +29,18 @@ export const AboutMe = () => {
   }, []);
 
   return (
-    <div id="aboutMe" className="relative border-b border-black/10">
+    <div id="aboutMe" className='relative border-b border-black/10'>
       <div className="container max-w-3xl z-10">
         <div className="flex flex-col items-center justify-center min-h-screen gap-10 py-20">
           <div className="flex flex-col gap-6 text-center">
             <span className="text-xl font-Satoshi font-semibold">
-              Hi!, I am{' '}
-              <span className="text-red-500 z-50 relative">Shavi</span>
+              Hi!, I am <span className="text-red-500 z-50 relative">Shavi</span>
             </span>
             <span className="text-lg font-Satoshi z-50 relative">
-              As a UI/UX engineer and frontend developer, I bring a wealth of
-              knowledge and experience in frontend application development. With
-              a strong grasp of the software development lifecycle, I excel in
-              managing projects from concept to implementation.
+              I have vast knowledge offull-stack application development and am
+              well-experienced in all aspects of the software development
+              lifecycle and end-to-end project management from concept to
+              practice.
             </span>
           </div>
           <motion.div
@@ -55,16 +54,13 @@ export const AboutMe = () => {
             }}
           >
             <div className="w-60 rounded-full outline outline-orange/10 outline-offset-8 aspect-square overflow-hidden">
-              <img
-                src="./assets/images/profile.png"
-                alt=""
-                className="bg-cover z-50 relative"
-              />
+              <img src="./images/profile.png" alt="" className="bg-cover z-50 relative" />
             </div>
           </motion.div>
         </div>
       </div>
-      <BackgroundBeams />
+      <BackgroundBeams/>
+      {/* <Meteors number={10} /> */}
     </div>
   );
 };
